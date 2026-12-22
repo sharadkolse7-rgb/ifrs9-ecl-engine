@@ -1,5 +1,7 @@
 # IFRS 9 ECL Engine
 
+**Live demo:** https://ifrs9-ecl-engine-sharad.streamlit.app/
+
 End-to-end IFRS 9 expected credit loss (ECL) portfolio project by
 **Sharad Kolse**: synthetic loan portfolio, SICR staging, four ECL
 measurement methods compared head-to-head, macro scenario weighting,

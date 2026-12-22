@@ -5,3 +5,4 @@ fastapi>=0.110
 uvicorn>=0.29
 duckdb>=0.10
 pytest>=8.0
+plotly>=5.22

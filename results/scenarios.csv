@@ -1,0 +1,4 @@
+scenario,weight,pd_multiplier,lgd_add_pp,ecl
+upside,0.2,0.8,-3.0,25099085.51
+base,0.5,1.0,0.0,30552278.79
+downside,0.3,1.45,6.0,43685246.13

@@ -1,0 +1,85 @@
+{
+  "reporting_date": "2025-06-30",
+  "loans": 40000,
+  "total_ead": 1345851924.11,
+  "methods": {
+    "1 Simplified PDxLGDxEAD": {
+      "ecl": 45353345.83,
+      "coverage_pct": 3.37,
+      "vs_recommended_pct": 35.78
+    },
+    "2 DCF marginal PD": {
+      "ecl": 30552278.79,
+      "coverage_pct": 2.27,
+      "vs_recommended_pct": -8.53
+    },
+    "3 Roll-rate transition": {
+      "ecl": 36706776.79,
+      "coverage_pct": 2.727,
+      "vs_recommended_pct": 9.9
+    },
+    "4 Scenario-weighted DCF": {
+      "ecl": 33401530.33,
+      "coverage_pct": 2.482,
+      "vs_recommended_pct": 0.0
+    }
+  },
+  "recommended_method": "4 Scenario-weighted DCF",
+  "sensitivities": {
+    "PD +20%": {
+      "ecl": 37828433.07,
+      "change_pct": 13.25
+    },
+    "LGD +10pp": {
+      "ecl": 39234180.84,
+      "change_pct": 17.46
+    },
+    "Downside weight 30% to 50%": {
+      "ecl": 36300783.47,
+      "change_pct": 8.68
+    },
+    "Discount rate +200bp": {
+      "ecl": 32958294.19,
+      "change_pct": -1.33
+    },
+    "SICR threshold 2.0x to 1.5x": {
+      "ecl": 35207280.83,
+      "change_pct": 5.41
+    }
+  },
+  "stage_distribution": [
+    {
+      "stage": 1,
+      "loans": 33885,
+      "ead": 1138556842.43,
+      "ecl": 13081849.161967346,
+      "coverage_pct": 1.149,
+      "ead_share_pct": 84.6,
+      "ecl_share_pct": 39.17
+    },
+    {
+      "stage": 2,
+      "loans": 5468,
+      "ead": 187874528.88,
+      "ecl": 10259913.553627504,
+      "coverage_pct": 5.461,
+      "ead_share_pct": 13.96,
+      "ecl_share_pct": 30.72
+    },
+    {
+      "stage": 3,
+      "loans": 647,
+      "ead": 19420552.8,
+      "ecl": 10059767.618989093,
+      "coverage_pct": 51.8,
+      "ead_share_pct": 1.44,
+      "ecl_share_pct": 30.12
+    }
+  ],
+  "backtest_12m": {
+    "predicted_default_rate": 0.03668,
+    "realised_default_rate": 0.03725,
+    "brier_score": 0.03386
+  },
+  "data_note": "Fully synthetic portfolio. No real customer, bank or bureau data."
+}

@@ -19,68 +19,74 @@ sys.path.insert(0, str(ROOT / "src"))
 from ecl_engine.methods import single_loan_ecl  # noqa: E402
 
 # ---------------------------------------------------------------- design ----
-NAVY, PANEL, PANEL2 = "#07111f", "#0e1b2e", "#12263f"
-INK, MUTED, LINE = "#eef4ff", "#a9bcd6", "rgba(148,184,230,.18)"
-CYAN, TEAL, GOLD, CORAL, VIOLET = "#22d3ee", "#2dd4bf", "#f5c451", "#fb7185", "#a78bfa"
-PALETTE = [CYAN, TEAL, GOLD, CORAL, VIOLET]
+NAVY, PANEL, PANEL2 = "#ffffff", "#f5f5f7", "#ffffff"
+INK, MUTED, LINE = "#1d1d1f", "#6e6e73", "#d2d2d7"
+# Apple-style muted chart palette: blue, teal-green, amber, red, grey
+CYAN, TEAL, GOLD, CORAL, VIOLET = "#0066cc", "#1a7f64", "#b25f00", "#d70015", "#86868b"
+PALETTE = [CYAN, VIOLET, TEAL, GOLD, CORAL]
 
 st.set_page_config(page_title="IFRS 9 ECL Engine · Sharad Kolse",
-                   page_icon="◈", layout="wide",
+                   layout="wide",
                    initial_sidebar_state="expanded")
 
-st.markdown(f"""
+st.markdown("""
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-  html, body, [class*="css"] {{ font-family:'Inter',system-ui,sans-serif; }}
-  .stApp {{ background:
-      radial-gradient(900px 480px at 85% -10%, rgba(45,212,191,.15), transparent 60%),
-      radial-gradient(700px 420px at -10% 10%, rgba(34,211,238,.12), transparent 55%),
-      {NAVY}; color:{INK}; }}
-  .block-container {{ max-width:1240px; padding:1.6rem 1.4rem 3rem; }}
-  header[data-testid="stHeader"] {{ background:transparent; }}
-  section[data-testid="stSidebar"] {{ background:#0a1728; border-right:1px solid {LINE}; }}
-  section[data-testid="stSidebar"] * {{ color:{INK}; }}
-  h1,h2,h3 {{ color:{INK}; letter-spacing:-.02em; }}
-  p, li, label {{ color:{MUTED}; font-size:1rem; line-height:1.55; }}
-  .hero {{ background:linear-gradient(135deg, rgba(18,38,63,.96), rgba(10,23,40,.92));
-      border:1px solid {LINE}; border-radius:22px; padding:30px 32px 26px;
-      box-shadow:0 24px 60px rgba(0,0,0,.35); margin-bottom:18px; }}
-  .eyebrow {{ color:{TEAL}; font-weight:700; letter-spacing:.16em; font-size:.78rem;
-      text-transform:uppercase; margin-bottom:10px; }}
-  .hero h1 {{ font-size:clamp(2rem,4.5vw,3.4rem); line-height:1.05; margin:0 0 12px; font-weight:800; }}
-  .hero h1 span {{ color:{TEAL}; }}
-  .hero p {{ font-size:1.08rem; max-width:860px; margin:0; }}
-  .badges {{ display:flex; flex-wrap:wrap; gap:8px; margin-top:18px; }}
-  .badge {{ border:1px solid rgba(45,212,191,.45); color:#99f6e4; background:rgba(45,212,191,.10);
-      padding:6px 11px; border-radius:999px; font-size:.82rem; font-weight:600; }}
-  .badge.gold {{ border-color:rgba(245,196,81,.5); color:#fde68a; background:rgba(245,196,81,.10); }}
-  .kpis {{ display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin:18px 0 8px; }}
-  .kpi {{ background:linear-gradient(160deg,{PANEL2},{PANEL}); border:1px solid {LINE};
-      border-radius:18px; padding:20px; box-shadow:0 14px 34px rgba(0,0,0,.25); }}
-  .kpi .label {{ color:{MUTED}; font-size:.82rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }}
-  .kpi .value {{ color:{INK}; font-size:2.15rem; font-weight:800; line-height:1.15; margin:6px 0 4px; }}
-  .kpi .note {{ color:{MUTED}; font-size:.92rem; }}
-  .kpi .value.cyan{{color:{CYAN}}} .kpi .value.teal{{color:{TEAL}}}
-  .kpi .value.gold{{color:{GOLD}}} .kpi .value.coral{{color:{CORAL}}}
-  .section {{ margin:26px 0 6px; }}
-  .section h2 {{ font-size:1.55rem; margin:0 0 4px; }}
-  .section p {{ margin:0; }}
-  .callout {{ background:rgba(45,212,191,.08); border:1px solid rgba(45,212,191,.35);
-      border-left:4px solid {TEAL}; border-radius:14px; padding:16px 18px; margin:14px 0; color:{INK}; }}
-  .callout b {{ color:{TEAL}; }}
-  .stTabs [data-baseweb="tab-list"] {{ gap:8px; flex-wrap:wrap; }}
-  .stTabs [data-baseweb="tab"] {{ background:{PANEL}; border:1px solid {LINE}; border-radius:999px;
-      padding:9px 16px; color:{MUTED}; font-weight:600; }}
-  .stTabs [aria-selected="true"] {{ background:rgba(45,212,191,.16); color:{INK};
-      border-color:rgba(45,212,191,.55); }}
-  div[data-testid="stDataFrame"] {{ border:1px solid {LINE}; border-radius:14px; overflow:hidden; }}
-  .stButton>button, .stFormSubmitButton>button {{ background:linear-gradient(90deg,{TEAL},{CYAN});
-      color:#04202b; border:0; border-radius:12px; font-weight:800; padding:.7rem 1.4rem; }}
-  .stButton>button:hover, .stFormSubmitButton>button:hover {{ filter:brightness(1.08); color:#04202b; }}
-  div[data-baseweb="select"]>div, div[data-baseweb="input"]>div,
-  div[data-testid="stNumberInput"] input {{ background:{PANEL}; border-color:{LINE}; color:{INK}; border-radius:10px; }}
-  .footer {{ color:{MUTED}; border-top:1px solid {LINE}; margin-top:34px; padding-top:16px; font-size:.92rem; }}
-  @media (max-width:640px) {{ .hero{{padding:22px}} .block-container{{padding:1rem .8rem 2.4rem}} }}
+  html, body, [class*="css"] {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+      Inter, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .stApp { background: #ffffff; color: #1d1d1f; }
+  .block-container { max-width: 1100px; padding: 2.5rem 1.5rem 4rem; }
+  header[data-testid="stHeader"] { background: rgba(255,255,255,.82); }
+  section[data-testid="stSidebar"] { background: #f5f5f7; border-right: 1px solid #d2d2d7; }
+  section[data-testid="stSidebar"] * { color: #1d1d1f; }
+  h1, h2, h3 { color: #1d1d1f; letter-spacing: -.02em; font-weight: 700; }
+  p, li, label { color: #6e6e73; font-size: 1rem; line-height: 1.55; }
+  a { color: #0066cc; }
+
+  .hero { background: #ffffff; padding: 2.5rem 0 1.5rem; margin-bottom: 1rem; }
+  .eyebrow { color: #6e6e73; font-weight: 600; font-size: .95rem; margin-bottom: .75rem; }
+  .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 1rem; }
+  .hero h1 span { color: #6e6e73; }
+  .hero p { font-size: 1.2rem; line-height: 1.5; max-width: 780px; margin: 0; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
+  .badge { background: #f5f5f7; color: #6e6e73; padding: 6px 14px; border-radius: 980px; font-size: .85rem; }
+  .badge.gold { background: #f5f5f7; color: #6e6e73; }
+
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 1.5rem 0 .5rem; }
+  .kpi { background: #f5f5f7; border-radius: 20px; padding: 24px; }
+  .kpi .label { color: #6e6e73; font-size: .9rem; font-weight: 600; }
+  .kpi .value { color: #1d1d1f; font-size: 2.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.12; margin: 6px 0 4px; }
+  .kpi .note { color: #6e6e73; font-size: .92rem; }
+  .kpi .value.cyan, .kpi .value.teal, .kpi .value.gold, .kpi .value.coral { color: #1d1d1f; }
+
+  .section { margin: 2.5rem 0 .5rem; }
+  .section h2 { font-size: 1.8rem; margin: 0 0 6px; }
+  .section p { margin: 0; max-width: 760px; }
+
+  .callout { background: #f5f5f7; border-radius: 18px; padding: 20px 24px; margin: 1.25rem 0; color: #1d1d1f; line-height: 1.55; }
+  .callout b { color: #1d1d1f; }
+
+  .stTabs [data-baseweb="tab-list"] { gap: 4px; flex-wrap: wrap; border-bottom: 1px solid #d2d2d7; }
+  .stTabs [data-baseweb="tab"] { background: transparent; border: 0; border-radius: 980px;
+    padding: 8px 16px; color: #6e6e73; font-weight: 500; }
+  .stTabs [aria-selected="true"] { background: #1d1d1f; color: #ffffff; }
+
+  div[data-testid="stDataFrame"] { border: 1px solid #d2d2d7; border-radius: 16px; overflow: hidden; }
+
+  .stButton > button, .stFormSubmitButton > button {
+    background: #0066cc; color: #ffffff; border: 0; border-radius: 980px;
+    font-weight: 500; padding: .65rem 1.5rem;
+  }
+  .stButton > button:hover, .stFormSubmitButton > button:hover { background: #0077ed; color: #ffffff; }
+
+  div[data-baseweb="select"] > div, div[data-baseweb="input"] > div,
+  div[data-testid="stNumberInput"] input {
+    background: #ffffff; border-color: #d2d2d7; color: #1d1d1f; border-radius: 12px;
+  }
+  .footer { color: #6e6e73; border-top: 1px solid #d2d2d7; margin-top: 3rem; padding-top: 1.25rem; font-size: .9rem; }
+  @media (max-width: 640px) { .block-container { padding: 1.5rem 1rem 3rem; } .hero { padding-top: 1.5rem; } }
 </style>
 """, unsafe_allow_html=True)
 
@@ -101,14 +107,14 @@ def section(title: str, sub: str) -> None:
 def chart(fig: go.Figure, height: int = 380) -> None:
     fig.update_layout(
         height=height, margin=dict(l=10, r=10, t=34, b=10),
-        paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(14,27,46,.55)",
-        font=dict(family="Inter", color=INK, size=13),
+        paper_bgcolor="#ffffff", plot_bgcolor="#ffffff",
+        font=dict(family="-apple-system, BlinkMacSystemFont, Inter, sans-serif", color=INK, size=13),
         legend=dict(orientation="h", y=1.12, x=0, font=dict(color=MUTED)),
-        hoverlabel=dict(bgcolor=PANEL2, font_color=INK, bordercolor=LINE),
+        hoverlabel=dict(bgcolor="#ffffff", font_color=INK, bordercolor=LINE),
     )
-    fig.update_xaxes(gridcolor="rgba(148,184,230,.10)", zeroline=False,
+    fig.update_xaxes(gridcolor="#e8e8ed", zeroline=False,
                      tickfont=dict(color=MUTED))
-    fig.update_yaxes(gridcolor="rgba(148,184,230,.12)", zeroline=False,
+    fig.update_yaxes(gridcolor="#e8e8ed", zeroline=False,
                      tickfont=dict(color=MUTED))
     st.plotly_chart(fig, use_container_width=True,
                     config={"displayModeBar": False, "responsive": True})
@@ -129,7 +135,7 @@ recommended = summary["methods"][summary["recommended_method"]]
 
 # ---------------------------------------------------------------- sidebar ---
 with st.sidebar:
-    st.markdown("### ◈ Risk Portfolio")
+    st.markdown("### Risk Portfolio")
     st.markdown("**Sharad Kolse**  \nSenior Data Scientist · Credit Risk")
     st.divider()
     segment_filter = st.multiselect(

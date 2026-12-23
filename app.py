@@ -20,10 +20,10 @@ from ecl_engine.methods import single_loan_ecl  # noqa: E402
 
 # ---------------------------------------------------------------- design ----
 NAVY, PANEL, PANEL2 = "#ffffff", "#f5f5f7", "#ffffff"
-INK, MUTED, LINE = "#1d1d1f", "#6e6e73", "#d2d2d7"
-# Apple-style muted chart palette: blue, teal-green, amber, red, grey
-CYAN, TEAL, GOLD, CORAL, VIOLET = "#0066cc", "#1a7f64", "#b25f00", "#d70015", "#86868b"
-PALETTE = [CYAN, VIOLET, TEAL, GOLD, CORAL]
+INK, MUTED, LINE = "#1d1d1f", "#424245", "#d2d2d7"
+# Apple chart palette: blue, light blue, greys only
+CYAN, TEAL, GOLD, CORAL, VIOLET = "#0066cc", "#64b5f6", "#86868b", "#424245", "#86868b"
+PALETTE = [CYAN, VIOLET, TEAL, CORAL, GOLD]
 
 st.set_page_config(page_title="IFRS 9 ECL Engine · Sharad Kolse",
                    layout="wide",
@@ -42,23 +42,25 @@ st.markdown("""
   section[data-testid="stSidebar"] { background: #f5f5f7; border-right: 1px solid #d2d2d7; }
   section[data-testid="stSidebar"] * { color: #1d1d1f; }
   h1, h2, h3 { color: #1d1d1f; letter-spacing: -.02em; font-weight: 700; }
-  p, li, label { color: #6e6e73; font-size: 1rem; line-height: 1.55; }
+  p, li, label { color: #424245; font-size: 1rem; line-height: 1.55; }
   a { color: #0066cc; }
 
   .hero { background: #ffffff; padding: 2.5rem 0 1.5rem; margin-bottom: 1rem; }
-  .eyebrow { color: #6e6e73; font-weight: 600; font-size: .95rem; margin-bottom: .75rem; }
+  .eyebrow { color: #424245; font-weight: 600; font-size: .95rem; margin-bottom: .75rem; }
   .hero h1 { font-size: clamp(2.4rem, 5vw, 3.8rem); line-height: 1.06; letter-spacing: -.03em; margin: 0 0 1rem; }
-  .hero h1 span { color: #6e6e73; }
+  .hero h1 { color: #1d1d1f; }
+  .hero h1 span { color: #1d1d1f; }
+  .hero p { color: #424245; }
   .hero p { font-size: 1.2rem; line-height: 1.5; max-width: 780px; margin: 0; }
   .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.5rem; }
-  .badge { background: #f5f5f7; color: #6e6e73; padding: 6px 14px; border-radius: 980px; font-size: .85rem; }
-  .badge.gold { background: #f5f5f7; color: #6e6e73; }
+  .badge { background: #f5f5f7; color: #424245; padding: 6px 14px; border-radius: 980px; font-size: .85rem; }
+  .badge.gold { background: #f5f5f7; color: #424245; }
 
   .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 1.5rem 0 .5rem; }
   .kpi { background: #f5f5f7; border-radius: 20px; padding: 24px; }
-  .kpi .label { color: #6e6e73; font-size: .9rem; font-weight: 600; }
+  .kpi .label { color: #424245; font-size: .9rem; font-weight: 600; }
   .kpi .value { color: #1d1d1f; font-size: 2.2rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.12; margin: 6px 0 4px; }
-  .kpi .note { color: #6e6e73; font-size: .92rem; }
+  .kpi .note { color: #424245; font-size: .92rem; }
   .kpi .value.cyan, .kpi .value.teal, .kpi .value.gold, .kpi .value.coral { color: #1d1d1f; }
 
   .section { margin: 2.5rem 0 .5rem; }
@@ -68,10 +70,12 @@ st.markdown("""
   .callout { background: #f5f5f7; border-radius: 18px; padding: 20px 24px; margin: 1.25rem 0; color: #1d1d1f; line-height: 1.55; }
   .callout b { color: #1d1d1f; }
 
-  .stTabs [data-baseweb="tab-list"] { gap: 4px; flex-wrap: wrap; border-bottom: 1px solid #d2d2d7; }
+  .stTabs [data-baseweb="tab-list"] { gap: 4px; flex-wrap: wrap; background: #f5f5f7; border-radius: 980px; padding: 4px; width: fit-content; max-width: 100%; }
   .stTabs [data-baseweb="tab"] { background: transparent; border: 0; border-radius: 980px;
-    padding: 8px 16px; color: #6e6e73; font-weight: 500; }
-  .stTabs [aria-selected="true"] { background: #1d1d1f; color: #ffffff; }
+    padding: 8px 16px; color: #424245; font-weight: 500; }
+  .stTabs [data-baseweb="tab"] p { color: #424245 !important; }
+  .stTabs [aria-selected="true"] { background: #e8e8ed !important; color: #1d1d1f !important; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+  .stTabs [aria-selected="true"] p { color: #1d1d1f !important; font-weight: 600; }
 
   div[data-testid="stDataFrame"] { border: 1px solid #d2d2d7; border-radius: 16px; overflow: hidden; }
 
@@ -85,7 +89,7 @@ st.markdown("""
   div[data-testid="stNumberInput"] input {
     background: #ffffff; border-color: #d2d2d7; color: #1d1d1f; border-radius: 12px;
   }
-  .footer { color: #6e6e73; border-top: 1px solid #d2d2d7; margin-top: 3rem; padding-top: 1.25rem; font-size: .9rem; }
+  .footer { color: #424245; border-top: 1px solid #d2d2d7; margin-top: 3rem; padding-top: 1.25rem; font-size: .9rem; }
   @media (max-width: 640px) { .block-container { padding: 1.5rem 1rem 3rem; } .hero { padding-top: 1.5rem; } }
 </style>
 """, unsafe_allow_html=True)
@@ -184,8 +188,8 @@ with tabs[0]:
             "Same loans, same staging. The gap between methods is model risk "
             "made visible — not noise to average away.")
     names = [n.split(" ", 1)[1] if " " in n else n for n in methods.index]
-    colours = [TEAL if "Scenario" in n else c
-               for n, c in zip(methods.index, [CORAL, CYAN, GOLD, TEAL])]
+    colours = [CYAN if "Scenario" in n else c
+               for n, c in zip(methods.index, [CORAL, TEAL, GOLD, CYAN])]
     fig = go.Figure(go.Bar(
         x=names, y=methods["ecl"] / 1e6, marker_color=colours,
         text=[f"{v:,.1f}m" for v in methods["ecl"] / 1e6],
@@ -319,7 +323,7 @@ with tabs[3]:
     fig.add_scatter(x=calibration["pd_decile"],
                     y=calibration["realised_rate"] * 100,
                     name="Realised rate %", mode="lines+markers",
-                    line=dict(color=CORAL, width=3), marker=dict(size=8))
+                    line=dict(color=CORAL, width=3, dash="dash"), marker=dict(size=8))
     fig.update_layout(xaxis_title="PD decile (1 = safest)", yaxis_title="%")
     chart(fig)
     st.dataframe(calibration, hide_index=True, use_container_width=True,
@@ -355,7 +359,7 @@ with tabs[4]:
           for key, value in result.items()])
     fig = go.Figure(go.Bar(
         x=[labels[k] for k in result], y=list(result.values()),
-        marker_color=[CORAL, CYAN, GOLD, TEAL],
+        marker_color=[CORAL, TEAL, GOLD, CYAN],
         text=[f"{v:,.0f}" for v in result.values()], textposition="outside"))
     fig.update_layout(yaxis_title="ECL")
     chart(fig, height=340)

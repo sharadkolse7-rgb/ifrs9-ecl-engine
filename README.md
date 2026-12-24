@@ -241,4 +241,5 @@ tests/            staging, methods, pipeline, SQL parity
 results/          methods comparison, stage/segment/vintage, sensitivities,
                   scenarios, transition matrix, backtest, report
 docs/model_card.md
+docs/data_dictionary.md  every column, staging/ECL assumptions (test-guarded)
 ```

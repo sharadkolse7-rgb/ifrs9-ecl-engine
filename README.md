@@ -233,7 +233,7 @@ assessment. Nothing here should be used for real provisioning.
 ## Repo structure
 
 ```
-src/ecl_engine/   data_generation, staging, methods, pipeline
+src/ecl_engine/   data_generation, staging, term_structure, methods, pipeline
 sql/              DuckDB staging + ECL aggregation (reconciles to Python)
 app.py            Streamlit dashboard
 api/main.py       FastAPI service
@@ -242,4 +242,5 @@ results/          methods comparison, stage/segment/vintage, sensitivities,
                   scenarios, transition matrix, backtest, report
 docs/model_card.md
 docs/data_dictionary.md  every column, staging/ECL assumptions (test-guarded)
+docs/pd_term_structure.md  marginal vs cumulative PD, constant vs shaped curve
 ```

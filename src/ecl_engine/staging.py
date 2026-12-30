@@ -4,11 +4,12 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
+from .term_structure import constant_hazard_lifetime_pd
 
-def lifetime_pd(pd_12m: np.ndarray, years: np.ndarray) -> np.ndarray:
-    """Cumulative PD over horizon assuming constant annual conditional PD."""
-    pd_12m = np.clip(np.asarray(pd_12m, dtype=float), 0, 0.999)
-    return 1.0 - (1.0 - pd_12m) ** np.asarray(years, dtype=float)
+# Staging uses the constant-hazard curve (closed form, reconciles to SQL).
+# The DCF measurement methods use the shaped curve instead; see
+# docs/pd_term_structure.md for the comparison and quantified difference.
+lifetime_pd = constant_hazard_lifetime_pd
 
 
 def assign_stage(df: pd.DataFrame, sicr_ratio: float = 2.0,

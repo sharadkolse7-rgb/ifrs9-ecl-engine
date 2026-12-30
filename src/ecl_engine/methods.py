@@ -14,6 +14,11 @@ import numpy as np
 import pandas as pd
 
 from .staging import lifetime_pd
+from .term_structure import monthly_hazard
+
+# Backwards-compatible private alias; the shaped hazard now lives with the
+# rest of the term-structure definitions in term_structure.py.
+_monthly_hazard = monthly_hazard
 
 SCENARIOS = {
     # weight, PD multiplier, LGD add-on (pp)
@@ -32,18 +37,6 @@ def ecl_simplified(df: pd.DataFrame, pd_mult: float = 1.0, lgd_add: float = 0.0)
     pd_horizon = np.where(stage == 1, pd12, lifetime_pd(pd12, years))
     pd_horizon = np.where(stage == 3, 1.0, pd_horizon)
     return pd_horizon * lgd * ead
-
-
-def _monthly_hazard(pd12: np.ndarray, month_index: int) -> np.ndarray:
-    """Conditional monthly default hazard with a mild term-structure shape.
-
-    Hazard rises into year 2 (seasoning peak) then decays. Shape factors are
-    illustrative; a production engine would estimate them from vintage data.
-    """
-    year = month_index // 12
-    shape = [1.00, 1.15, 1.05, 0.92, 0.82, 0.75][min(year, 5)]
-    annual = np.clip(pd12 * shape, 0, 0.95)
-    return 1.0 - (1.0 - annual) ** (1.0 / 12.0)
 
 
 def ecl_dcf(df: pd.DataFrame, pd_mult: float = 1.0, lgd_add: float = 0.0,
